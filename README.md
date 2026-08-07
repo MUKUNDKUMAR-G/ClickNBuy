@@ -6,9 +6,8 @@
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.x-005F0F?logo=thymeleaf&logoColor=white)](https://www.thymeleaf.org/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-**Live demo:** run locally at `http://localhost:8080` · **Author:** [MUKUNDKUMAR-G](https://github.com/MUKUNDKUMAR-G)
+**Author:** [MUKUNDKUMAR-G](https://github.com/MUKUNDKUMAR-G)
 
 ---
 
@@ -37,7 +36,6 @@ Spring Boot · Spring Security · Spring Data JPA · RESTful MVC · PostgreSQL �
 | Data | Spring Data JPA, Hibernate, PostgreSQL |
 | Frontend | Thymeleaf, Bootstrap 5 |
 | Integrations | Spring Mail (OTP email), Twilio SDK (SMS, optional), demo checkout |
-| DevOps | Maven, Docker (multi-stage), DevTools |
 
 ---
 
@@ -161,21 +159,6 @@ src/main/resources/
 | `ROLE_ADMIN` | `/admin/**` — product management |
 
 Passwords are BCrypt-hashed. Unverified users cannot log in.
-
----
-
-## Docker
-
-```bash
-docker build -t clicknbuy:latest .
-docker run -p 8080:8080 \
-  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/clicknbuy \
-  -e SPRING_DATASOURCE_USERNAME=postgres \
-  -e SPRING_DATASOURCE_PASSWORD=postgres \
-  clicknbuy:latest
-```
-
-PostgreSQL must be running and reachable from the container.
 
 ---
 
