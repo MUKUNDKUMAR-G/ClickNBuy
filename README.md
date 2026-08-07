@@ -6,12 +6,12 @@
 
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.7-brightgreen?style=for-the-badge&logo=springboot)](https://spring.io/projects/spring-boot)
 [![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=java)](https://www.oracle.com/java/)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge&logo=mysql)](https://www.mysql.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 [![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.x-green?style=for-the-badge&logo=thymeleaf)](https://www.thymeleaf.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue?style=for-the-badge&logo=docker)](https://www.docker.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-**ClickNBuy** is a feature-rich, production-ready e-commerce platform built with **Spring Boot**, **Spring Security**, **Thymeleaf**, and **MySQL**. It supports role-based access for Admins and Users, complete shopping cart management, OTP-based email/SMS verification, and a simulated checkout flow with Razorpay-style order tracking.
+**ClickNBuy** is a feature-rich, production-ready e-commerce platform built with **Spring Boot**, **Spring Security**, **Thymeleaf**, and **PostgreSQL**. It supports role-based access for Admins and Users, complete shopping cart management, OTP-based email/SMS verification, and a simulated checkout flow with Razorpay-style order tracking.
 
 [🌐 GitHub Profile](https://github.com/MUKUNDKUMAR-G) · [🐛 Report a Bug](https://github.com/MUKUNDKUMAR-G/clickNbuy-SpringBoot-Thymeleaf/issues) · [✨ Request Feature](https://github.com/MUKUNDKUMAR-G/clickNbuy-SpringBoot-Thymeleaf/issues)
 
@@ -90,7 +90,7 @@
 └────────────────────────┬────────────────────────────────┘
                          │
 ┌────────────────────────▼────────────────────────────────┐
-│                  MySQL Database                           │
+│                 PostgreSQL Database                       │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -105,7 +105,7 @@
 | **Security** | Spring Security 6 + BCrypt |
 | **Template Engine** | Thymeleaf 3 + `thymeleaf-extras-springsecurity6` |
 | **ORM** | Spring Data JPA + Hibernate |
-| **Database** | MySQL 8 |
+| **Database** | PostgreSQL |
 | **Email** | Spring Mail (Gmail SMTP) |
 | **SMS** | Twilio SDK 8.10.0 |
 | **Image Storage** | Cloudinary (+ local fallback) |
@@ -193,7 +193,7 @@ Make sure the following are installed on your system:
 |------|---------|----------|
 | Java JDK | 17+ | [Adoptium](https://adoptium.net/) |
 | Maven | 3.8+ | [Maven Download](https://maven.apache.org/) |
-| MySQL | 8.0+ | [MySQL Community](https://dev.mysql.com/downloads/) |
+| PostgreSQL | 14+ | [PostgreSQL Download](https://www.postgresql.org/download/) |
 | Docker | Latest | [Docker Desktop](https://www.docker.com/products/docker-desktop/) *(optional)* |
 
 ---
@@ -209,7 +209,7 @@ git clone https://github.com/MUKUNDKUMAR-G/clickNbuy-SpringBoot-Thymeleaf.git
 cd clickNbuy-SpringBoot-Thymeleaf
 ```
 
-#### 2️⃣ Configure MySQL Database
+#### 2️⃣ Configure PostgreSQL Database
 
 Create the database (the app will auto-create tables on startup):
 
@@ -223,9 +223,9 @@ Edit `src/main/resources/application.properties`:
 
 ```properties
 # Database
-spring.datasource.url=jdbc:mysql://localhost:3306/clicknbuy?createDatabaseIfNotExist=true
-spring.datasource.username=your_mysql_username
-spring.datasource.password=your_mysql_password
+spring.datasource.url=jdbc:postgresql://localhost:5432/clicknbuy
+spring.datasource.username=your_postgres_username
+spring.datasource.password=your_postgres_password
 
 # Email (Gmail SMTP)
 spring.mail.username=your_gmail@gmail.com
@@ -281,9 +281,9 @@ docker build -t clicknbuy:latest .
 
 ```bash
 docker run -p 8080:8080 \
-  -e SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/clicknbuy \
-  -e SPRING_DATASOURCE_USERNAME=root \
-  -e SPRING_DATASOURCE_PASSWORD=root \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/clicknbuy \
+  -e SPRING_DATASOURCE_USERNAME=postgres \
+  -e SPRING_DATASOURCE_PASSWORD=postgres \
   clicknbuy:latest
 ```
 
@@ -299,24 +299,25 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/clicknbuy?createDatabaseIfNotExist=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/clicknbuy
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
     depends_on:
       - db
 
   db:
-    image: mysql:8.0
+    image: postgres:16
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: clicknbuy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: clicknbuy
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - postgres_data:/var/lib/postgresql/data
 
 volumes:
-  mysql_data:
+  postgres_data:
 ```
 
 ```bash
@@ -332,7 +333,7 @@ All configurations are in `src/main/resources/application.properties`:
 | Property | Description | Default |
 |----------|-------------|---------|
 | `server.port` | Server port | `8080` |
-| `spring.datasource.url` | MySQL JDBC URL | `localhost:3306/clicknbuy` |
+| `spring.datasource.url` | PostgreSQL JDBC URL | `localhost:5432/clicknbuy` |
 | `spring.jpa.hibernate.ddl-auto` | DB schema strategy | `update` |
 | `spring.mail.host` | SMTP host | `smtp.gmail.com` |
 | `spring.mail.port` | SMTP port | `587` |
